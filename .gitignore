@@ -1,7 +1,7 @@
 
 # ============================================================
 # OPENORBIT REPOSITORY ALLOWLIST
-# Only frontend, backend, root .gitignore and README are tracked
+# Keep historical files private except reviewed sources below
 # ============================================================
 
 /*
@@ -138,3 +138,20 @@ Thumbs.db
 **/.claude/worktrees/
 .supabase/
 **/.supabase/
+
+!/.gitattributes
+!/.github/
+/.github/*
+!/.github/workflows/
+!/.github/workflows/eduhub.yml
+!/docs/
+/docs/*
+!/docs/EDUHUB_FOUNDATION_REPORT.md
+!/scripts/
+/scripts/*
+!/scripts/test_migrations.sh
+!/supabase/
+/supabase/*
+!/supabase/migrations/
+!/supabase/tests/
+!/supabase/seed.sql

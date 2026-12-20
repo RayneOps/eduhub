@@ -32,7 +32,7 @@ export async function middleware(request: NextRequest) {
   }
   if (user && (path === "/login" || path === "/signup")) {
     const redirect = request.nextUrl.clone();
-    redirect.pathname = "/overview";
+    redirect.pathname = "/home";
     redirect.search = "";
     return NextResponse.redirect(redirect);
   }

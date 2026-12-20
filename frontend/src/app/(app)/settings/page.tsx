@@ -65,7 +65,7 @@ export default function SettingsPage() {
 
       <div className="border-t border-hair pt-4 text-xs text-faint">
         <p>Signed in as {email}</p>
-        <p className="mt-1">OpenOrbit — Private Alpha · a RayneOps product</p>
+        <p className="mt-1">RayneOps EduHub</p>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { LearnerPreferences } from "@/components/LearnerPreferences";
 import { useUser } from "@/components/UserProvider";
 import { Field, PageHeader, Spinner, TagInput, Toast } from "@/components/ui";
 import { ACADEMIC_LEVELS } from "@/lib/constants";
@@ -60,7 +61,7 @@ export default function ProfilePage() {
       .then(({ data }) => setPrefs(data as NotificationPrefs | null));
   }, [userId]);
 
-  if (!p) return <Spinner />;
+  if (!p) return <p role="alert">Your profile could not load. Refresh to try again.</p>;
   const set = <K extends keyof Profile>(k: K, v: Profile[K]) => setP({ ...p, [k]: v });
   const text = (k: keyof Profile, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <Field label={label}><input className="field" value={(p[k] as string | null) ?? ""} onChange={(e) => set(k, (e.target.value || null) as never)} {...props} /></Field>
@@ -78,15 +79,20 @@ export default function ProfilePage() {
     const clean = (list: ExperienceItem[]) => list.filter((i) => i.title.trim());
     const payload = { ...editable, ...Object.fromEntries(LISTS.map(({ key }) => [key, clean(p[key])])) };
     const { data, error } = await getSupabase().from("profiles").update(payload).eq("id", userId).select().single();
-    if (!error && prefs) await getSupabase().from("notification_preferences").update(prefs).eq("user_id", userId);
+    const notificationResult = !error && prefs
+      ? await getSupabase().from("notification_preferences").update(prefs).eq("user_id", userId).select("user_id").single()
+      : null;
     setBusy(false);
     if (error) return setError(error.message);
     setProfile(data as Profile);
     setP(data as Profile);
+    if (notificationResult?.error) return setError("Profile saved, but notification preferences could not be updated.");
     setToast("Profile saved");
   };
 
   return (
+    <>
+      <LearnerPreferences />
     <form onSubmit={save}>
       <PageHeader eyebrow="Profile" title={p.full_name || "Your profile"}
         description="Used by the matching engine to check eligibility and relevance. Only you (and admins) can see it."
@@ -147,9 +153,9 @@ export default function ProfilePage() {
           {text("twitter_url", "X / Twitter", { type: "url" })}
         </fieldset>
 
-        <fieldset>
+        <fieldset id="interests">
           <legend className="eyebrow mb-4 text-ink">Interests</legend>
-          <Field label="What are you interested in?" hint="Write naturally — e.g. “AI for security, African fintech, fully funded master's programmes in Europe”.">
+          <Field label="What are you interested in?" hint="Try critical thinking, philosophy, global affairs or scholarships in Africa.">
             <textarea className="field-area" rows={4} value={p.interests ?? ""} onChange={(e) => set("interests", e.target.value || null)} />
           </Field>
         </fieldset>
@@ -189,5 +195,6 @@ export default function ProfilePage() {
       </div>
       <Toast message={toast} onDone={() => setToast(null)} />
     </form>
+    </>
   );
 }

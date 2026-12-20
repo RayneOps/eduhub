@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// Legacy route — redirect to the new Command Center
+// Legacy route — redirect to learner home
 export default function OverviewRedirect() {
-  redirect("/command-center");
+  redirect("/home");
 }

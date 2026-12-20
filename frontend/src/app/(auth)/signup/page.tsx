@@ -41,11 +41,11 @@ export default function SignupPage() {
   }
 
   return (
-    <AuthLayout title="Create account" subtitle="Your profile powers matching. It stays private to you."
+    <AuthLayout title="Create account" subtitle="Your interests help match opportunities. Profile details are optional."
       footer={<>Already have an account? <Link className="text-ink underline underline-offset-4" href="/login">Sign in</Link></>}>
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Full name">
-          <input className="field" autoComplete="name" required value={fullName} onChange={(e) => setFullName(e.target.value)} />
+        <Field label="Name (optional)">
+          <input className="field" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
         </Field>
         <Field label="Email">
           <input className="field" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />

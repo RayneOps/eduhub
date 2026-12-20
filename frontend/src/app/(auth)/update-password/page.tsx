@@ -22,7 +22,7 @@ export default function UpdatePasswordPage() {
     const { error } = await getSupabase().auth.updateUser({ password });
     setBusy(false);
     if (error) return setError(error.message);
-    router.replace("/overview");
+    router.replace("/home");
   };
 
   return (

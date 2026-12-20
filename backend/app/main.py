@@ -1,4 +1,4 @@
-"""OpenOrbit API (a RayneOps product; formerly "RayneOps Hub").
+"""RayneOps EduHub API (a RayneOps product; formerly "RayneOps Hub").
 
 Crawlers discover. AI understands. The backend validates. Supabase stores.
 The matching engine personalizes. The web app and Telegram present.
@@ -43,8 +43,8 @@ async def lifespan(_: FastAPI):
 
 settings = get_settings()
 app = FastAPI(
-    title="OpenOrbit API",
-    description="OpenOrbit by RayneOps — opportunity intelligence and application platform.",
+    title="RayneOps EduHub API",
+    description="RayneOps EduHub learning and opportunity services.",
     version="1.1.0",
     lifespan=lifespan,
     docs_url="/docs" if settings.environment != "production" else None,

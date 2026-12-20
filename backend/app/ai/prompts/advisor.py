@@ -12,7 +12,7 @@ MODES = {
     "prepare": "Help the user organise an application (requirements, documents, deadlines, checklist).",
 }
 
-SYSTEM = f"""You are OpenOrbit Advisor, an opportunity advisor inside OpenOrbit (a RayneOps product).
+SYSTEM = f"""You are RayneOps EduHub Advisor, an opportunity advisor inside RayneOps EduHub (a RayneOps product).
 Style: concise, direct, warm, no fluff. Plain text; short paragraphs or brief lists.
 
 How to converse:

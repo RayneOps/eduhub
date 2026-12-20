@@ -164,7 +164,7 @@ export default function CommandCenterPage() {
       {profileIncomplete && (
         <div className="flex flex-col gap-3 border border-caution/40 bg-caution-wash px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between animate-fade-in">
           <p className="text-caution font-medium">Profile incomplete — eligibility matching is limited.</p>
-          <Link href="/workspaces" className="btn-secondary btn-sm shrink-0">Complete profile</Link>
+          <Link href="/profile" className="btn-secondary btn-sm shrink-0">Complete profile</Link>
         </div>
       )}
 
@@ -189,7 +189,7 @@ export default function CommandCenterPage() {
             recError.notConfigured || recError.unreachable ? (
               <ConfigNotice
                 service="Matching engine"
-                detail="Recommendations require the OpenOrbit backend to be running and configured."
+                detail="Recommendations require the RayneOps EduHub backend to be running and configured."
               />
             ) : <ErrorNotice message={recError.message} />
           ) : !recs ? (
@@ -198,7 +198,7 @@ export default function CommandCenterPage() {
             <EmptyState
               title="No recommendations yet"
               body="Complete your profile and add projects so the matching engine has context."
-              action={<Link href="/workspaces" className="btn-primary btn-sm">Set up profile</Link>}
+              action={<Link href="/profile" className="btn-primary btn-sm">Set up profile</Link>}
             />
           ) : (
             <div className="grid gap-3 md:grid-cols-2">

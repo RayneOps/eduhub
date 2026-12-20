@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     environment: str = "development"          # development | test | staging | production
     cors_origins: str = "http://localhost:3000"
-    public_site_url: str = "https://openorbit.rayneops.dev"
+    public_site_url: str = "http://localhost:3000"
 
     # Supabase (service role bypasses RLS — server-side only)
     supabase_url: str = ""
@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     whatsapp_phone_number_id: str = ""
 
     # Crawling
-    crawler_user_agent: str = "OpenOrbitBot/1.0 (+https://openorbit.rayneops.dev)"
+    crawler_user_agent: str = "RayneOpsEduHubBot/1.0 (+https://github.com/RayneOps/eduhub)"
     playwright_channel: str = ""                # "", "chrome" or "msedge"; blank = auto-detect
     crawler_timeout_seconds: int = 25
     crawler_delay_seconds: float = 1.5          # politeness delay between requests to one domain

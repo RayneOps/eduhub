@@ -8,9 +8,7 @@ import { AuthLayout } from "@/components/AuthLayout";
 import { Field, Spinner } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase/client";
 
-function safeNext(next: string | null) {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/overview";
-}
+import { returnPath } from "@/lib/foundation";
 
 function LoginForm() {
   const router = useRouter();
@@ -34,7 +32,7 @@ function LoginForm() {
       setUnconfirmed(error.code === "email_not_confirmed" || /email not confirmed/i.test(error.message));
       return setError(error.message);
     }
-    router.replace(safeNext(params.get("next")));
+    router.replace(returnPath(params.get("next")));
     router.refresh();
   };
 

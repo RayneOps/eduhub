@@ -7,17 +7,20 @@ backend/.env is never read (tests run from a temporary working directory).
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import uuid
+from urllib.parse import urlsplit
 
+import httpx
 import jwt
 import pytest
 from fastapi import HTTPException, Request
 
 pytestmark = pytest.mark.db
 
-REST_URL = os.getenv("OPENORBIT_TEST_REST_URL", "http://localhost:54330")
+REST_URL = os.getenv("OPENORBIT_TEST_REST_URL", "http://127.0.0.1:54330")
 JWT_SECRET = os.getenv("OPENORBIT_TEST_JWT_SECRET", "openorbit-local-test-secret-not-for-production-0123456789")
 DB_CONTAINER = os.getenv("OPENORBIT_TEST_DB_CONTAINER", "openorbit-testdb")
 DB_NAME = "openorbit_it"
@@ -64,9 +67,16 @@ class LocalDB:
     def __init__(self):
         from postgrest import AsyncPostgrestClient
 
-        self._pg = AsyncPostgrestClient(REST_URL, headers={
+        # Docker setup calls can outlive an idle HTTP connection. Never replay a mutation.
+        self.http = httpx.AsyncClient(
+            base_url=REST_URL, trust_env=False, timeout=30,
+            limits=httpx.Limits(max_keepalive_connections=0),
+        )
+        self.http.headers.update({
             "Authorization": f"Bearer {SERVICE_KEY}", "apikey": SERVICE_KEY,
             "Accept": "application/json", "Content-Type": "application/json"})
+
+        self._pg = AsyncPostgrestClient(REST_URL, http_client=self.http)
 
     def table(self, name):
         return self._pg.from_(name)
@@ -75,9 +85,20 @@ class LocalDB:
         return self._pg.rpc(fn, params or {})
 
 
+@pytest.fixture(scope="session")
+def disposable_database():
+    labels = subprocess.check_output(
+        ["docker", "inspect", "--format", "{{json .Config.Labels}}", DB_CONTAINER], text=True
+    )
+    if json.loads(labels).get("rayneops.eduhub.disposable") != "yes":
+        pytest.fail("refusing to reset a non-test database")
+
+
 @pytest.fixture(autouse=True)
-def local_backend(monkeypatch, tmp_path):
-    assert REST_URL.startswith(("http://localhost", "http://127.0.0.1")), "integration tests run on local DBs only"
+async def local_backend(monkeypatch, tmp_path, disposable_database):
+    url = urlsplit(REST_URL)
+    if url.scheme != "http" or url.hostname not in {"localhost", "127.0.0.1"}:
+        pytest.fail("integration tests run on loopback only")
     monkeypatch.chdir(tmp_path)  # backend/.env (real credentials) must not be loaded
     for k, v in _BLANK_ENV.items():
         monkeypatch.setenv(k, v)
@@ -90,7 +111,8 @@ def local_backend(monkeypatch, tmp_path):
     get_settings.cache_clear()
     settings = get_settings()
     assert settings.supabase_url == REST_URL and not settings.gemini_configured
-    monkeypatch.setattr(dbmod, "_client", LocalDB())
+    client = LocalDB()
+    monkeypatch.setattr(dbmod, "_client", client)
     monkeypatch.setattr(provider, "_provider", None)
     rate_limit.reset()
 
@@ -101,8 +123,11 @@ def local_backend(monkeypatch, tmp_path):
         ('%s','a@example.invalid'), ('%s','b@example.invalid'), ('%s','admin@example.invalid');
       update public.profiles set role='admin' where id='%s';
     """ % (USER_A, USER_B, ADMIN, ADMIN))
-    yield settings
-    get_settings.cache_clear()
+    try:
+        yield settings
+    finally:
+        await client.http.aclose()
+        get_settings.cache_clear()
 
 
 def as_user(user_id: str, role: str = "member"):
@@ -112,10 +137,8 @@ def as_user(user_id: str, role: str = "member"):
 
 
 @pytest.fixture
-def api(local_backend):
+async def api(local_backend):
     """httpx client against the FastAPI app with the auth dependency overridden per request header."""
-    import httpx
-
     from app.auth import get_current_user
     from app.main import app
 
@@ -128,8 +151,11 @@ def api(local_backend):
     app.dependency_overrides[get_current_user] = fake_user
     transport = httpx.ASGITransport(app=app)
     client = httpx.AsyncClient(transport=transport, base_url="http://test")
-    yield client
-    app.dependency_overrides.clear()
+    try:
+        async with client:
+            yield client
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
 
 
 def hdr(user_id: str) -> dict:

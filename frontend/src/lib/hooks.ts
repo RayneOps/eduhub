@@ -60,7 +60,6 @@ export function useMatches(ids: string[], projectId?: string | null) {
       .then((r) => { if (!cancelled) setMatches((m) => ({ ...m, ...r.matches })); })
       .catch((e) => { if (!cancelled) setError(e instanceof ApiError ? e : new ApiError(String(e), 0)); });
     return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
   return { matches, error };

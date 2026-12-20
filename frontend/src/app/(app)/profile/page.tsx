@@ -74,7 +74,6 @@ export default function ProfilePage() {
     if (p.cgpa !== null && p.cgpa_scale && p.cgpa > p.cgpa_scale) return setError("CGPA cannot exceed its scale.");
     setBusy(true);
     setError(null);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { id, role, email: _email, ...editable } = p;
     const clean = (list: ExperienceItem[]) => list.filter((i) => i.title.trim());
     const payload = { ...editable, ...Object.fromEntries(LISTS.map(({ key }) => [key, clean(p[key])])) };

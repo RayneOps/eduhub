@@ -52,7 +52,6 @@ export function fromSearchFilters(sf: SearchFilters): DiscoverFilters {
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Query = any;
 
 const quote = (v: string) => `"${v.replace(/"/g, "")}"`;

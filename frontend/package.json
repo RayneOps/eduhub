@@ -1,6 +1,6 @@
 {
-  "name": "openorbit-web",
-  "description": "OpenOrbit web app (a RayneOps product)",
+  "name": "rayneops-eduhub",
+  "description": "RayneOps EduHub",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -12,17 +12,24 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.0",
+    "lucide-react": "^1.94.0",
     "next": "^15.5.0",
+    "pg": "^8.23.1",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@typescript-eslint/parser": "8.48.1",

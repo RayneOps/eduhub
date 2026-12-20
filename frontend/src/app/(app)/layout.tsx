@@ -1,4 +1,6 @@
-import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import Hub from "@/hub/Hub";
+import { previewEnabled } from "@/hub/local";
 import { AppShell } from "@/components/AppShell";
 import { SetupScreen } from "@/components/SetupScreen";
 import { UserProvider } from "@/components/UserProvider";
@@ -9,10 +11,11 @@ import type { Profile } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  if (previewEnabled((await headers()).get("host"))) return <Hub />;
   if (!serverSupabaseConfigured()) return <SetupScreen />;
   const sb = await getServerSupabase();
   const { data: { user } } = await sb.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) return <Hub />;
   const [profile, preferences, grants] = await Promise.all([
     sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     sb.from("learner_preferences").select("learning_goal,large_text,byline").eq("user_id", user.id).maybeSingle(),

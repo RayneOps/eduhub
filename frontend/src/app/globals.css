@@ -2,35 +2,35 @@
 
 /* RayneOps EduHub */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-display: ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Manrope Variable", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 
   /* Core palette */
-  --color-ink: #123d34;
-  --color-paper: #ffffff;
-  --color-muted: #50605c;
-  --color-faint: #596865;
-  --color-hair: #e5e5e3;
-  --color-wash: #f5f5f3;
-  --color-surface: #fafaf9;
+  --color-ink: #0a0a0a;
+  --color-paper: #fafafa;
+  --color-muted: #666666;
+  --color-faint: #666666;
+  --color-hair: #fafafa;
+  --color-wash: #fafafa;
+  --color-surface: #fafafa;
 
   /* Signal colours */
-  --color-signal: #16653d;    /* eligible / positive / running */
-  --color-signal-wash: #eef6f1;
-  --color-alert: #b3410e;     /* urgent / blocked / failed */
-  --color-alert-wash: #fbf1ec;
-  --color-caution: #92400e;   /* warnings / pending review */
-  --color-caution-wash: #fef9ec;
-  --color-info: #1e40af;      /* informational / in-progress */
-  --color-info-wash: #eff6ff;
+  --color-signal: #0a0a0a;    /* eligible / positive / running */
+  --color-signal-wash: #fafafa;
+  --color-alert: #0a0a0a;     /* urgent / blocked / failed */
+  --color-alert-wash: #fafafa;
+  --color-caution: #0a0a0a;   /* warnings / pending review */
+  --color-caution-wash: #fafafa;
+  --color-info: #2447FF;      /* informational / in-progress */
+  --color-info-wash: #fafafa;
 
   /* Agent status tokens */
-  --color-agent-idle: #596865;
-  --color-agent-running: #16653d;
-  --color-agent-waiting: #92400e;
-  --color-agent-failed: #b3410e;
-  --color-agent-done: #123d34;
+  --color-agent-idle: #666666;
+  --color-agent-running: #0a0a0a;
+  --color-agent-waiting: #0a0a0a;
+  --color-agent-failed: #0a0a0a;
+  --color-agent-done: #0a0a0a;
 
   --animate-fade-up: fade-up 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade-in: fade-in 0.2s ease-out both;
@@ -58,8 +58,8 @@
 @layer base {
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body { @apply bg-paper text-ink font-sans; }
-  ::selection { background: #123d34; color: #fff; }
-  :focus-visible { outline: 2px solid #123d34; outline-offset: 2px; }
+  ::selection { background: #0a0a0a; color: #fff; }
+  :focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; }
   input, textarea, select { font: inherit; }
 }
 
@@ -123,7 +123,7 @@
 }
 
 @layer base {
-  :focus-visible { outline: 3px solid #aa511b; outline-offset: 3px; }
+  :focus-visible { outline: 3px solid #0a0a0a; outline-offset: 3px; }
   button:not(:disabled) { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {

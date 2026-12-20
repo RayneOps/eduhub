@@ -57,3 +57,14 @@ export interface LearnerModules {
   sessions(): Promise<GameSession[]>;
   recognition(): Promise<Recognition>;
 }
+
+// Question sets must be frozen per attempt before randomisation is activated.
+export interface WeeklyAssessmentPlan {
+  pool: string;
+  revisionIds: string[];
+  questionCount: number;
+  opensAt: string;
+  closesAt: string;
+  timezone: string;
+  randomise: boolean;
+}

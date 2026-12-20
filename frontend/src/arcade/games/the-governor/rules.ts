@@ -1,0 +1,206 @@
+export const names = [
+  "Education",
+  "Health",
+  "Infrastructure",
+  "Food",
+  "Employment",
+  "Environment",
+  "Satisfaction",
+];
+export const departments = [
+  "Education",
+  "Health",
+  "Infrastructure",
+  "Agriculture",
+  "Business",
+  "Environment",
+  "Reserves",
+];
+export const baseline = [15, 15, 15, 15, 10, 5];
+export const model = {
+  repay: 2,
+  limit: 60,
+  education: 20,
+  roads: 60,
+  divisor: 3,
+  cap: 5,
+  weights: [25, 20, 15, 15, 10, 10, 5],
+};
+export type Effect = [index: number, delta: number, delay?: number];
+export type Response = [name: string, cost: number, ...changes: Effect[]];
+export type Crisis = [
+  name: string,
+  automatic: Effect[],
+  a: Response,
+  b: Response,
+];
+export const events: Crisis[] = [
+  [
+    "Drought",
+    [[3, -12]],
+    ["Import", 15, [3, 12]],
+    ["Irrigate", 20, [3, 5], [3, 5, 1]],
+  ],
+  [
+    "Flood",
+    [[2, -8]],
+    ["Repair", 12, [2, 8]],
+    ["Emergency shelter", 6, [1, 4]],
+  ],
+  [
+    "Clinic shortage",
+    [[1, -8]],
+    ["Hire staff", 10, [1, 8]],
+    ["Mobile clinics", 5, [1, 5]],
+  ],
+  ["Teacher shortage", [[0, -6]], ["Hire", 8, [0, 6]], ["Train", 5, [0, 8, 1]]],
+  [
+    "Factory closure",
+    [[4, -7]],
+    ["Support firms", 10, [4, 6]],
+    ["Retrain", 6, [4, 8, 1]],
+  ],
+  [
+    "Bumper harvest",
+    [[3, 6]],
+    ["Store", 4, [3, 4, 1]],
+    ["Open markets", 5, [4, 3]],
+  ],
+  [
+    "Trade offer",
+    [],
+    ["Port", 12, [4, 5], [5, -3]],
+    ["Local trade", 6, [4, 2]],
+  ],
+  [
+    "Pollution",
+    [[5, -7]],
+    ["Clean up", 8, [5, 7]],
+    ["Prevention", 5, [5, 9, 1]],
+  ],
+  [
+    "Transport strike",
+    [[6, -6]],
+    ["Mediate", 4, [6, 4]],
+    ["Upgrade", 12, [2, 6]],
+  ],
+  ["Business grant", [[4, 2]], ["Match", 8, [4, 4]], ["Green fund", 6, [5, 4]]],
+];
+export const expanded: Crisis[] = [
+  ...events,
+  [
+    "Bridge cracks",
+    [[2, -6]],
+    ["Divert buses", 4, [2, 3]],
+    ["Rebuild", 10, [2, 9, 1]],
+  ],
+  [
+    "School roof leak",
+    [[0, -5]],
+    ["Rent classrooms", 4, [0, 3]],
+    ["Replace roof", 8, [0, 6, 1]],
+  ],
+  [
+    "Water outage",
+    [[1, -5]],
+    ["Send tankers", 5, [1, 5]],
+    ["Fix pumps", 9, [2, 4], [1, 3]],
+  ],
+  [
+    "Solar partnership",
+    [],
+    ["Power clinics", 7, [1, 5]],
+    ["Connect schools", 6, [0, 4]],
+  ],
+  [
+    "River litter",
+    [[5, -5]],
+    ["Clean banks", 5, [5, 5]],
+    ["Train recyclers", 7, [4, 3], [5, 4, 1]],
+  ],
+  [
+    "Fishing ban",
+    [
+      [4, -4],
+      [5, 4],
+    ],
+    ["Support crews", 4, [4, 3]],
+    ["Fish ponds", 8, [3, 5, 1], [4, 2]],
+  ],
+  [
+    "Bus shortage",
+    [[6, -5]],
+    ["Lease buses", 5, [6, 5]],
+    ["Cycle lanes", 8, [2, 3], [5, 3]],
+  ],
+  ["Seed fair", [], ["Buy seeds", 5, [3, 4]], ["Train growers", 8, [3, 8, 1]]],
+  [
+    "Heat wave",
+    [[1, -7]],
+    ["Open shelters", 4, [1, 4]],
+    ["Plant trees", 6, [5, 6, 1], [1, 2]],
+  ],
+  [
+    "Mill expansion",
+    [],
+    ["Fast permit", 3, [4, 6], [5, -5]],
+    ["Clean machinery", 10, [4, 5], [5, 2]],
+  ],
+  [
+    "Library donation",
+    [[0, 2]],
+    ["Staff branches", 5, [4, 3]],
+    ["Literacy groups", 6, [0, 5, 1]],
+  ],
+  [
+    "Market fire",
+    [[4, -5]],
+    ["Reopen stalls", 6, [4, 5]],
+    ["Safer wiring", 5, [2, 4]],
+  ],
+  [
+    "Road erosion",
+    [[2, -7]],
+    ["Patch roads", 4, [2, 4]],
+    ["Install drains", 9, [2, 9, 1]],
+  ],
+  [
+    "Fruit surplus",
+    [[3, 3]],
+    ["School meals", 5, [1, 4]],
+    ["Dry fruit", 4, [3, 5, 1]],
+  ],
+  [
+    "Nurse exchange",
+    [],
+    ["Host nurses", 6, [1, 5]],
+    ["Sponsor training", 8, [1, 8, 1]],
+  ],
+];
+export const news = [
+  "Wells are running dry. Growers expect a smaller harvest.",
+  "Water has cut off two neighbourhoods.",
+  "Patients are waiting longer for care.",
+  "Classes are combining as teachers leave.",
+  "A major employer has shut its gates.",
+  "Granaries are filling faster than expected.",
+  "Merchants want a new route to the coast.",
+  "Smoke has settled over the valley.",
+  "Drivers have parked their buses during pay talks.",
+  "A cooperative has won funding to expand.",
+  "Engineers closed the eastern crossing this morning.",
+  "Storms left the school hall unsafe.",
+  "A pumping station stopped overnight.",
+  "A local firm offers panels for public buildings.",
+  "Plastic now covers the banks downstream.",
+  "A seasonal closure protects spawning fish but leaves crews idle.",
+  "Workers are walking miles to the industrial district.",
+  "New varieties are on display at the farm show.",
+  "Afternoon temperatures are sending residents to hospital.",
+  "A mill wants to expand near the forest.",
+  "Volunteers delivered books to every district.",
+  "An overnight fire destroyed the central stalls.",
+  "Heavy rain has washed gravel from hillside roads.",
+  "Growers need buyers before the mangoes spoil.",
+  "A neighbouring region has offered a clinical exchange.",
+];

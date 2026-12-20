@@ -1,0 +1,243 @@
+// Each row pairs the situation with the evidence that distinguishes its answer.
+export const cues = [
+  [
+    "the crossed-out shoe price sets the benchmark",
+    "the opening fare makes 700 seem fair",
+  ],
+  [
+    "the number of investors stands in for accounts",
+    "classmates using the app substitutes for learning data",
+  ],
+  [
+    "the lost ticket price drives the decision to stay",
+    "past painting time drives the next repair",
+  ],
+  [
+    "the study omits dropouts who struggled",
+    "closed stalls disappeared from the sample",
+  ],
+  [
+    "Ayo screens articles against an existing belief",
+    "Nia selects only clips that support her view",
+  ],
+  [
+    "the two bus rates describe equal reliability",
+    "the two exam rates convey identical odds",
+  ],
+  [
+    "the bus argument leaves out hiring",
+    "Ada can care about traders and disagree",
+  ],
+  [
+    "singing ability spills over into financial judgement",
+    "tidy clothing is treated as goalkeeping skill",
+  ],
+  ["the socks came before the win", "the advert preceded the rain"],
+  ["one mango becomes a whole town", "two trips become a national rule"],
+];
+export const more = [
+  [
+    "A tutor quotes 80 before asking for 45. I call 45 a bargain without comparing tutors.|80 sets the benchmark",
+    "After seeing a 90-minute bus estimate, Sam calls 70 minutes quick for a short walk.|the first estimate distorts the walk comparison",
+    "A phone ad opens at 900 cedis. Even a damaged one at 600 now sounds cheap.|900 becomes the reference price",
+  ],
+  [
+    "A post has a million shares. It must be accurate.|shares substitute for verification",
+    "Every team wears these boots, so they must prevent injuries.|popularity replaces injury data",
+    "All the other governors signed up, so the plan must work.|attendance replaces policy evidence",
+  ],
+  [
+    "I dislike this course but paid a non-refundable fee. I must finish even though switching is free.|the lost fee drives the decision",
+    "The council keeps a useless tower project alive because it already poured foundations.|past construction dictates future spending",
+    "I keep watching boring episodes because I already watched six.|time already spent dictates viewing",
+  ],
+  [
+    "We ask scholarship winners how easy funding is and ignore rejected applicants.|only winners were interviewed",
+    "An app studies only accounts still active to explain why nobody leaves.|departed users are invisible",
+    "A museum displays durable old tools. A visitor concludes all old tools lasted decades.|broken tools rarely reach the display",
+  ],
+  [
+    "Certain my friend is rude, I save abrupt texts and delete kind ones.|a suspicion filters the messages",
+    "I believe uniforms help. I cite only supportive surveys.|the belief determines which surveys count",
+    "Our mayor expects the new route to succeed and reads only positive feedback.|the mayor filters dissenting evidence",
+  ],
+  [
+    "A lender calls the same charge a service fee and I like it more than when it was called a penalty.|the label changes the reaction",
+    "I prefer 95 intact eggs in 100 to five cracked eggs in 100.|the egg counts are equivalent",
+    "A 25% discount feels bigger than saving 50 on a 200 bag.|the discount is restated",
+  ],
+  [
+    "Either study abroad or abandon learning, says a cousin, ignoring local universities.|local study is omitted",
+    "Vote for this bridge or reject all transport improvements, says a councillor.|other transport options vanish",
+    "My friend says I must reply instantly or I do not care.|a caring person may be busy",
+  ],
+  [
+    "A stylish presenter must be good at statistics, says Kojo.|style becomes statistical expertise",
+    "A beautiful school gate convinces me the teaching is excellent.|appearance colours academic judgement",
+    "Because my teammate is funny, I trust his medical advice.|humour spills into trust in medical advice",
+  ],
+  [
+    "The bell rang before my headache stopped. The bell cured me.|timing becomes a cure",
+    "Two towns with more libraries have more traffic. Books must cause jams.|an association becomes a cause",
+    "Views rose after a colour change. The colour alone did it, despite a new campaign.|a simultaneous campaign is ignored",
+  ],
+  [
+    "One misprint means every article in that newspaper is wrong.|one error becomes a universal rule",
+    "Two rude fans mean every supporter is rude.|two people represent the crowd",
+    "A single failed recipe proves all online recipes fail.|one attempt stands for all recipes",
+  ],
+  [
+    "Our captain rejects a journey plan because its author dresses badly.|clothing replaces route analysis",
+    "Someone mocks a reporter’s accent instead of checking the figures.|accent replaces verification",
+    "My brother is messy, so his explanation of the eclipse must be wrong.|tidiness replaces astronomy",
+    "A candidate dismisses the budget because its author is shy.|personality replaces arithmetic",
+    "A pupil calls a classmate lazy to dismiss a correct proof.|an insult replaces checking the proof",
+  ],
+  [
+    "I suggest one quiet hour. My roommate replies that banning all conversation is cruel.|one hour becomes permanent silence",
+    "We request a slower school road. A speaker attacks our alleged plan to ban cars.|slower travel becomes a ban",
+    "A tutor proposes fewer quizzes. A student attacks ending assessment altogether.|fewer tests becomes none",
+    "I ask for a source. The blogger accuses me of wanting to censor every post.|verification becomes censorship",
+    "A town proposes one park. Critics attack replacing every shop with trees.|one park becomes wholesale demolition",
+  ],
+  [
+    "After seeing a dramatic bus crash online I think buses crash daily despite low local rates.|a vivid clip overrides frequency",
+    "A memorable lottery winner makes winning seem common.|one vivid winner is easy to recall",
+    "A recent flood video makes me rank flooding above more frequent local risks.|the video dominates risk estimates",
+    "I remember one spectacular goal and estimate goals happen every minute.|a highlight drives the frequency estimate",
+    "A frightening exam story comes to mind, so I expect mass failure despite high pass rates.|a striking story outweighs records",
+  ],
+  [
+    "After results came out, I claim the winning team was obvious despite my earlier doubts.|certainty appears after the result",
+    "I predicted rain only after seeing the wet street, then said I knew all day.|the weather is already known",
+    "After the startup closes I say its failure was inevitable, though I had invested.|failure looks predictable afterwards",
+    "The quiz answer is revealed and I insist I knew it despite leaving it blank.|the reveal changes remembered certainty",
+    "After the election I call the result obvious despite writing that it was too close.|the published result rewrites prior doubt",
+  ],
+  [
+    "I nailed the test through talent but failed the next solely because of the room.|credit and blame depend on my result",
+    "Our wins show my coaching genius. Losses are always the referee’s fault.|the coach protects personal credit",
+    "Profits prove my skill. Losses only reflect bad weather.|the owner takes credit selectively",
+    "My popular posts show brilliance. My unpopular ones are entirely the algorithm’s fault.|likes change who gets credit",
+    "My punctuality reflects discipline. My lateness is always traffic.|the explanation favours me both ways",
+  ],
+  [
+    "Four independent coin tosses were heads, so tails must be more likely next.|the coin has no memory",
+    "The fair die missed six ten times. Six is due.|past rolls do not alter the die",
+    "A shuffled name is replaced after each draw. A name absent so far must have better odds now.|replacement resets the draw",
+    "The spinner landed red three times, so blue is now favoured on the same fair spinner.|independent spins retain their odds",
+    "An independent random quiz picker skipped me twice. It must pick me next.|earlier picks create no debt",
+  ],
+  [
+    "Our handbook is reliable because it says everything inside it is true.|the book certifies itself",
+    "This rule is fair because it is a just rule.|just repeats fair",
+    "The site is trustworthy because its own badge says trust this site.|the site supplies its own proof",
+    "We know this leader is right because she never makes mistakes. How do we know that? She is always right.|each claim depends on the other",
+    "This is the best plan because no plan is better.|the conclusion is restated",
+  ],
+  [
+    "Allow one late paper and soon nobody will meet a deadline, then the school will collapse.|a single exception supposedly guarantees collapse",
+    "One cycle lane will lead to a car ban and then empty shops, says a trader without evidence.|a lane supposedly guarantees economic damage",
+    "If we change one team role, everyone will quit and the club will vanish.|one change is assumed to trigger departures",
+    "One evening away from my phone will cost me all my friends and leave me alone forever.|one break supposedly guarantees isolation",
+    "A leader says one public question will cause endless protests and government collapse.|questions are assumed to escalate inevitably",
+  ],
+  [
+    "Our school polls only chess club members about the favourite sport of all pupils.|club membership skews recruitment",
+    "A city uses an online poll to estimate how many residents lack internet access.|the method excludes disconnected residents",
+    "We ask only early arrivals whether the first bus is convenient for all workers.|arrival time filters respondents",
+    "A radio host interviews only callers to estimate how many residents listen.|callers are drawn from listeners",
+    "A campus asks dorm residents how far all students commute.|commuters are left out by design",
+  ],
+  [
+    "I reject a free faster bus with identical stops solely because the old route is familiar.|familiarity decides the route",
+    "The club keeps an inconvenient meeting time only because it has always used it.|habit decides the schedule",
+    "I leave an expensive default phone plan unchanged solely because it is the default.|the preset determines the choice",
+    "A board keeps a wasteful paper form just because that is how things are done.|routine substitutes for evaluation",
+    "My study group refuses a quieter room simply because this is our usual room.|the familiar room wins by default",
+  ],
+];
+export const newTopics = [
+  [
+    "Personal attack",
+    "The argument is dismissed through an unrelated personal trait.",
+    "What is being criticised?",
+    "Does the claim stand on its own?",
+  ],
+  [
+    "Straw man",
+    "The reply attacks a distorted version of the proposal.",
+    "Compare the original words and reply.",
+    "Can I restate their actual request?",
+  ],
+  [
+    "Availability bias",
+    "Easy recall distorts an estimate of frequency.",
+    "Which example is vivid?",
+    "What do the rates show?",
+  ],
+  [
+    "Hindsight bias",
+    "Knowing the outcome changes remembered predictions.",
+    "When did certainty appear?",
+    "What did I write down beforehand?",
+  ],
+  [
+    "Self-serving bias",
+    "Credit for success and blame for failure follow different standards.",
+    "Who gets the credit?",
+    "Would I explain a loss the same way?",
+  ],
+  [
+    "Gambler’s fallacy",
+    "An independent event is expected to compensate for earlier results.",
+    "Do the trials affect one another?",
+    "Have the odds really changed?",
+  ],
+  [
+    "Circular reasoning",
+    "The proposed proof assumes its conclusion.",
+    "Look for a repeated claim.",
+    "What independent support is there?",
+  ],
+  [
+    "Slippery slope",
+    "An unsupported chain is treated as inevitable.",
+    "Count the predicted steps.",
+    "What could stop each step?",
+  ],
+  [
+    "Sampling bias",
+    "Recruitment systematically leaves out part of the population.",
+    "Who could answer?",
+    "How can excluded voices be reached?",
+  ],
+  [
+    "Status quo bias",
+    "The current option wins simply because it is already in place.",
+    "Which option is familiar?",
+    "Which would I choose from scratch?",
+  ],
+];
+export const absent = [
+  "a starting quantity controlling a later estimate",
+  "a crowd used as proof",
+  "irrecoverable spending driving a future choice",
+  "analysis restricted to surviving successes",
+  "a prior belief filtering evidence",
+  "two equivalent descriptions shifting preferences",
+  "a choice artificially narrowed to two",
+  "a positive trait lending credibility to another",
+  "an unsupported cause inferred from timing or association",
+  "a sweeping rule based on a handful of examples",
+  "an attack on the speaker",
+  "a distorted reply to a proposal",
+  "ease of recall replacing a frequency estimate",
+  "certainty reconstructed after learning the outcome",
+  "credit and blame changing with personal success",
+  "independent trials supposedly balancing out",
+  "a premise recycling the conclusion",
+  "an inevitable chain of escalating consequences",
+  "a recruitment method excluding part of the population",
+  "preference for an existing default",
+];

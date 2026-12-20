@@ -1,5 +1,6 @@
 "use client";
 
+import Hub from "@/hub/Hub";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -31,6 +32,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       window.location.replace("/");
     } catch { setFailed(true); }
   }
+  if (["/home","/play","/learn","/growth","/editorial"].includes(path)) return <Hub />;
   return <div data-large-text={preferences.large_text} className="min-h-dvh bg-[#fafaf6]">
     <a className="sr-only focus:not-sr-only" href="#content">Skip to content</a>
     <header className="border-b border-hair bg-white">

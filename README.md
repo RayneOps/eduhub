@@ -1,5 +1,13 @@
 # RayneOps EduHub
 
+[Startup and shutdown](docs/development/startup.md) · [Design system](docs/RAYNEOPS_DESIGN_SYSTEM.md) · [Consolidation](docs/audit/EDUHUB_CONSOLIDATION_AUDIT.md) · [Architecture](docs/architecture/README.md)
+
+## Local EduHub preview
+
+Follow the [fresh-clone instructions for Windows and Linux](docs/development/startup.md) to install frontend and backend dependencies and start the isolated preview. No hosted credentials are required. Open http://127.0.0.1:3100/ and select Learner, Reviewer, Admin or Guest.
+
+## Hosted stack and foundation
+
 **We teach the things school often leaves out.**
 
 Learn. Think. Discover. Grow.

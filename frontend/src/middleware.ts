@@ -1,9 +1,11 @@
+import { previewEnabled } from "@/hub/local";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const PUBLIC_PATHS = ["/", "/login", "/signup", "/forgot-password", "/auth/callback", "/update-password"];
 
 export async function middleware(request: NextRequest) {
+  if (previewEnabled(request.headers.get("host"))) return NextResponse.next();
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -22,7 +24,7 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
-  const isPublic = PUBLIC_PATHS.includes(path);
+  const isPublic = PUBLIC_PATHS.includes(path) || ["/api/hub","/learn","/play","/about","/mission","/articles","/courses","/read","/games","/opportunities","/contributors","/contribute","/contact","/terms","/privacy","/author"].includes(path);
 
   if (!user && !isPublic) {
     const redirect = request.nextUrl.clone();

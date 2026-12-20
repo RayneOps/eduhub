@@ -50,7 +50,9 @@ async def get_current_user(authorization: str | None = Header(default=None)) -> 
 
     if len(_cache) > 5000:
         _cache.clear()
-    _cache[key] = (time.time() + _CACHE_TTL, user)
+    # Privileged sessions must observe revocation on the next request.
+    if not user.is_admin:
+        _cache[key] = (time.time() + _CACHE_TTL, user)
     return user
 
 

@@ -18,7 +18,7 @@ RESTIMG=postgrest/postgrest:v12.2.3
 JWT_SECRET=${OPENORBIT_TEST_JWT_SECRET:-openorbit-local-test-secret-not-for-production-0123456789}
 MIGRATIONS=(supabase/migrations/0001_init.sql supabase/migrations/0002_functions.sql
             supabase/migrations/0003_workspaces_agents_monitors.sql supabase/migrations/0004_search_monitors_phase2.sql
-            supabase/migrations/0005_phase0_reconcile.sql)
+            supabase/migrations/0005_phase0_reconcile.sql supabase/migrations/0006_foundation.sql)
 
 LABEL=rayneops.eduhub.disposable
 HISTORICAL=supabase/tests/fixtures/0004_8a0ec8b.sql
@@ -36,7 +36,7 @@ fresh_db() { psqlc -d postgres -c "drop database if exists $1 with (force)" -c "
 pass() { echo "  PASS  $*"; }
 fail() { echo "  FAIL  $*"; exit 1; }
 
-for file in "$HISTORICAL" "${MIGRATIONS[@]}" supabase/seed.sql supabase/tests/{00_supabase_stubs,rls_checks}.sql; do
+for file in "$HISTORICAL" "${MIGRATIONS[@]}" supabase/seed.sql supabase/tests/{00_supabase_stubs,rls_checks,foundation}.sql; do
   [[ -s "$file" ]] || fail "missing or empty $file"
 done
 [[ "$(git hash-object --no-filters "$HISTORICAL")" == 9c27510250bc4d4a8e3cb4c6fee1bf54614ad805 ]] || fail "unexpected historical fixture"
@@ -63,13 +63,13 @@ for f in "${MIGRATIONS[@]:0:3}"; do apply mig_original "$f"; done
 historical_failure mig_original 0 -1
 pass "exact duplicate policy failure rolled back"
 
-echo "Scenario 2: fresh install 0001→0005 + seed"
+echo "Scenario 2: fresh install 0001→0006 + seed"
 fresh_db mig_fresh
 for f in "${MIGRATIONS[@]}"; do apply mig_fresh "$f" || fail "fresh: $f"; done
 apply mig_fresh supabase/seed.sql || fail "fresh: seed.sql"
 pass "fresh install applies cleanly"
-for f in "${MIGRATIONS[@]:3:2}"; do apply mig_fresh "$f" || fail "re-run $f"; done
-pass "0004 and 0005 are re-runnable (idempotent)"
+for f in "${MIGRATIONS[@]:3}"; do apply mig_fresh "$f" || fail "re-run $f"; done
+pass "0004 through 0006 are re-runnable (idempotent)"
 
 echo "Scenario 3: existing database at 0003 with data → upgrade (0004 never run)"
 fresh_db mig_upgrade
@@ -81,7 +81,7 @@ insert into public.monitors (user_id, name, search_spec) values ('00000000-0000-
 insert into public.agent_tasks (user_id, title, instructions, status) values ('00000000-0000-0000-0000-0000000000c1', 't', 'find grants', 'failed');
 insert into public.notifications (user_id, event, channel, title, body) values ('00000000-0000-0000-0000-0000000000c1', 'new_match', 'in_app', 't', 'b');
 SQL
-for f in "${MIGRATIONS[@]:3:2}"; do apply mig_upgrade "$f" || fail "upgrade: $f"; done
+for f in "${MIGRATIONS[@]:3}"; do apply mig_upgrade "$f" || fail "upgrade: $f"; done
 counts=$(psqlc -d mig_upgrade -At -c "select (select count(*) from saved_searches where search_spec ? 'keywords')||','||(select count(*) from monitors where consecutive_failures=0)||','||(select count(*) from agent_tasks where attempts=0)||','||(select count(*) from notifications where metadata='{}')")
 [[ "$counts" == "1,1,1,1" ]] && pass "upgrade preserves existing rows ($counts)" || fail "upgrade data check got $counts"
 
@@ -89,7 +89,7 @@ echo "Scenario 4: partially-applied original 0004 (stop at first error without t
 fresh_db mig_partial
 for f in "${MIGRATIONS[@]:0:3}"; do apply mig_partial "$f"; done
 historical_failure mig_partial 1
-for f in "${MIGRATIONS[@]:3:2}"; do apply mig_partial "$f" || fail "partial recovery: $f"; done
+for f in "${MIGRATIONS[@]:3}"; do apply mig_partial "$f" || fail "partial recovery: $f"; done
 pass "partial 0004 state recovers with guarded 0004 + 0005"
 
 echo "Scenario 5: RLS and privilege checks (fresh install)"
@@ -107,6 +107,9 @@ do $$ begin
 end $$;
 SQL
 pass "lease exclusion and release"
+
+psqlc -d mig_fresh -f - < supabase/tests/foundation.sql
+pass "preferences, editorial access, isolation and revocation"
 
 echo "Preparing integration database openorbit_it + PostgREST"
 fresh_db openorbit_it

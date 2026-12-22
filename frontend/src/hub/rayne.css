@@ -1,0 +1,147 @@
+/* RayneOps: quiet reading surfaces, one accent for actions and progress. */
+.eh {
+  --action:var(--rayne-ink);
+  --canvas:var(--rayne-off-white);
+  background:var(--canvas);
+  color:var(--rayne-ink);
+}
+.eh .eh-top { border-color:var(--rayne-border); padding-block:20px }
+.eh .eh-top a[aria-current],.eh .eh-top nav a:hover { color:#194ebf }
+.eh .eh-btn:not(.plain,.gold),.eh .resume-action {
+  background:var(--rayne-accent); color:white; border:1px solid transparent;
+  border-radius:9px; min-height:44px; padding:11px 19px; font:650 15px/1.4 var(--body)
+}
+.eh .eh-btn:not(.plain,.gold):hover,.eh .current:hover .resume-action { background:#194ebf }
+.eh .eh-btn.plain { color:var(--ink); border-radius:9px }
+.eh .eh-btn.plain[aria-pressed=true],.eh .tabs .chosen { background:var(--rayne-surface);color:#194ebf;border-color:#a5befb }
+.eh .eh-body :is(h1,h2,h3):not(.eh-arcade *) {font-weight:690;letter-spacing:-.045em}
+.eh .eh-body .eh-hero h1 {font-size:clamp(56px,5.8vw,82px);line-height:1.01;letter-spacing:-.061em}
+.eh .eh-body .eh-hero small,.eh .eh-title small,.eh .eh-strip small { color:#194ebf }
+.eh .eh-hero {padding:42px 0 48px;grid-template-columns:1fr 1.05fr;gap:4%}
+.eh .eh-hero p {color:var(--rayne-secondary);font-size:19px;line-height:1.55}
+.eh .eh-hero .hero {border-radius:20px;aspect-ratio:1.15}
+.eh .eh-hero .hero::after { content:"";position:absolute;inset:0;background:linear-gradient(150deg,#fff1,transparent 52%,#0003) }
+.eh .eh-strip h3 {display:flex;align-items:center;gap:10px}
+.eh .eh-strip a:hover svg {color:var(--rayne-accent)}
+.eh :is(.eh-panel,.eh-medal,.eh-tile):not(.eh-arcade *) { padding:18px; border:var(--rule);border-radius:16px }
+.eh .eh-tile:not(.eh-arcade *) {display:block;height:100%;padding:14px 14px 20px}
+.eh .shelf-item .bookmark {top:24px;right:24px;border-radius:50%}
+.eh .eh-panel :is(p,li),.eh .eh-tile p {color:var(--rayne-secondary)}
+.eh .eh-panel .due {color:#194ebf;display:flex;gap:8px;align-items:center;font-weight:650}
+.eh .eh-call {background:var(--ink);border-radius:16px}
+.eh .eh-call .eh-btn.gold {border:none;color:var(--ink)}
+.eh .eh-call .eh-btn.gold:hover {background:var(--rayne-surface)}
+.eh .eh-body .eh-call small {color:#d4e5ff}
+.eh progress {appearance:none;border:none;background:#dce4f3;border-radius:12px;overflow:hidden}
+.eh progress::-webkit-progress-bar {background:#dce4f3}
+.eh progress::-webkit-progress-value {background:var(--rayne-accent);border-radius:12px}
+.eh progress::-moz-progress-bar {background:var(--rayne-accent);border-radius:12px}
+.eh .dashboard {
+  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);
+  grid-template-areas:"reading stats" "compact daily" "extras extras";
+  gap:24px;align-items:start;margin:28px 0 48px;
+}
+.dashboard>* {min-width:0}
+.reading-now {grid-area:reading}
+.eh .dashboard .eh-stats {grid-area:stats;background:white;border:var(--rule);border-radius:16px;color:var(--ink);margin:0;padding:24px;gap:16px;align-self:stretch}
+.eh .dashboard .eh-stats h2 {margin:6px 0 0;font-size:25px}
+.eh .dashboard .eh-stats p {font-size:13px;color:var(--rayne-secondary);margin-top:6px}
+.eh .dashboard .eh-stats small {display:flex;align-items:center;gap:4px;color:#194ebf}
+.eh .dashboard .daily-read {grid-area:daily;margin:0;padding:26px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1020 30%,#153a8b)}
+.daily-read::after {content:"";position:absolute;right:-140px;bottom:-175px;width:360px;height:400px;transform:rotate(25deg);background:repeating-radial-gradient(ellipse at center,transparent 0 8px,#82adff66 9px 10px);border-radius:50%;pointer-events:none}
+.daily-read>* {position:relative;z-index:1}
+.eh .daily-read h2 {max-width:14ch;font-size:32px}
+.eh .daily-read p {font-size:14px;max-width:29ch;color:#e1eaff}
+.eh .daily-read .eh-btn {margin-top:5px}
+.eh .dashboard .extras {grid-area:extras;border:0;padding:0}
+.eh .dashboard .extras .eh-grid {display:grid;margin:0;gap:20px}
+.eh .dashboard .extras .eh-panel {padding:22px}
+.extras .rayne-media {display:none}
+.eh .reading-now,.eh .compact {background:white;border:var(--rule);border-radius:16px;padding:24px}
+.eh .dashboard :is(.reading-now,.compact)>h2:first-child {margin:0 0 16px;font-size:24px}
+.eh .reading-now .current {padding:0;gap:22px;grid-template-columns:38% minmax(0,1fr);color:var(--ink);font-weight:400;border:0}
+.eh .reading-now .current+.current {margin-top:20px;padding-top:20px;border-top:var(--rule)}
+.eh .reading-now .rayne-media {aspect-ratio:1.12}
+.eh .reading-now .current h3 {font-size:25px;margin:6px 0}
+.eh .reading-now progress {height:5px;margin:12px 0 6px}
+.eh .resume-action {display:table;margin-top:12px}
+.eh .compact {grid-area:compact}
+.eh .compact .eh-tile:not(.eh-arcade *) {display:grid;padding:12px 46px 12px 0;border:none;border-bottom:var(--rule);border-radius:0;grid-template-columns:90px minmax(0,1fr)}
+.eh .compact .bookmark {right:0;top:12px}
+.eh .compact .eh-grid {margin:0}
+.eh .eh-medal .insignia {flex-shrink:0;background:conic-gradient(#fff,#b8c5dd,#f7faff,#c3cede,#fff);box-shadow:inset 0 0 0 2px white}
+.eh .earned .insignia {background:conic-gradient(#ecf5ff,#8db3ff,#fff,#afceff,#ecf5ff);color:#143fa3}
+.eh .earned:hover .insignia {transform:rotate(-8deg);transition:transform .2s}
+.eh .mobile-nav a[aria-current] {color:#194ebf;font-weight:700}
+.eh .eh-demo {margin:32px auto 0;background:#eaf0ff}
+.eh .eh-reader .eh-prose {color:var(--ink)}
+.eh .game-art {display:block;width:100%;overflow:hidden;border-radius:12px}
+.eh .game-art svg {display:block;width:100%;height:auto;transition:transform .32s ease}
+.eh .game-reel .game-art {margin-bottom:12px}
+.eh :is(a,button):is(:hover,:focus-visible) .game-art svg {transform:scale(1.055)}
+.eh .art-focus {transition:transform .4s ease}
+.eh :is(a,button):hover .art-focus {transform:translate(-18px,3px)}
+@media(prefers-reduced-motion:no-preference){
+  .eh :is(a,button):hover .art-light {animation:glint .8s ease}
+  @keyframes glint {50%{opacity:.35}}
+}
+@media(max-width:900px){
+  .eh .eh-hero {grid-template-columns:1fr;gap:24px;padding:22px 0 28px}
+  .eh .eh-hero .hero {aspect-ratio:1.65}
+  .eh .dashboard {grid-template-columns:minmax(0,1fr);grid-template-areas:"reading" "stats" "daily" "compact" "extras";gap:16px;margin:16px 0 32px}
+  .eh .eh-top {padding:14px 0}
+  .eh .dashboard .eh-stats {grid-template-columns:1.3fr 1fr 1fr;padding:16px;gap:12px}
+  .eh .dashboard .eh-stats div:first-child {grid-column:auto}
+}
+@media(max-width:600px){
+  .eh .eh-body .eh-hero h1 {font-size:clamp(38px,10.8vw,54px);max-width:none;margin:12px 0 16px;line-height:1.03}
+  .eh .eh-hero h1 br {display:none}
+  .eh .eh-hero p {font-size:16px;margin-bottom:20px}
+  .eh .eh-btn:not(.plain,.gold),.eh .resume-action {padding:11px 14px;font-size:14px}
+  .eh .eh-title {gap:8px;margin:8px 0 16px}
+  .eh .eh-title h1 {font-size:30px;margin:5px 0}
+  .eh .eh-title .eh-btn.plain {background:none;border:0;padding:0;color:#194ebf;font-size:14px;min-height:32px}
+  .eh .reading-now,.eh .compact {padding:16px}
+  .eh .reading-now .current {grid-template-columns:28% minmax(0,1fr);gap:12px;font-size:14px;align-items:start}
+  .eh .reading-now .current h3 {font-size:19px}
+  .eh .reading-now .rayne-media {aspect-ratio:.76}
+  .eh .dashboard :is(.reading-now,.compact)>h2:first-child {font-size:20px;margin-bottom:12px}
+  .eh .dashboard .eh-stats {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .eh .dashboard .eh-stats div:last-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:var(--rule);padding-top:8px}
+  .eh .dashboard .eh-stats div:last-child p {display:none}
+  .eh .dashboard .eh-stats h2 {font-size:18px;margin:3px 0}
+  .eh .dashboard .eh-stats progress {margin:8px 0}
+  .eh .dashboard .eh-stats p {font-size:12px}
+  .eh .dashboard .daily-read {padding:18px}
+  .eh .dashboard .daily-read h2 {font-size:24px;max-width:17ch}
+  .eh .dashboard small {font-size:10px}
+  .eh .compact .eh-tile:not(.eh-arcade *) {grid-template-columns:68px minmax(0,1fr)}
+  .eh .collection {margin:38px 0}
+  .eh .collection h2 {font-size:23px}
+  .eh .collection h2 a {flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .eh :is(a,button):is(:hover,:focus-visible) .game-art svg,.eh :is(a,button):hover .art-focus,.eh .earned:hover .insignia {transform:none}
+}
+.eh .rayne-brand {font:600 18px var(--display);letter-spacing:-.025em}
+.eh .eh-top {width:min(1240px,94%);min-height:64px;padding-block:10px}
+.eh .eh-body .eh-hero h1{font:600 clamp(36px,5vw,60px)/1.08 var(--display);letter-spacing:-.025em}
+.eh .eh-hero{background-image:linear-gradient(to right,#0b102014 1px,transparent 1px),linear-gradient(to bottom,#0b102014 1px,transparent 1px);background-size:48px 48px;padding-block:clamp(40px,7vw,96px)}
+.eh .kiosk-card,.eh .kiosk-launch{display:block;overflow:hidden;background:white;border:var(--rule);border-radius:16px;box-shadow:0 18px 48px #14264e0e}
+.eh .kiosk-card img{width:100%;height:auto}
+.eh .kiosk-card small,.eh .kiosk-card strong{display:block;padding:16px;color:#1e4fcc}
+.eh .kiosk-launch{display:flex;align-items:center;gap:18px;padding:16px;margin-bottom:24px}
+.eh .kiosk-launch img{width:30%;height:auto}
+.side-nav,.side-extra{display:none}
+@media(min-width:1100px){
+.eh.member{--left:202px;--right:212px;padding-inline:var(--left) var(--right)}
+.eh.slim-left{--left:70px}.eh.slim-right{--right:70px}
+.eh.member .eh-top nav{display:none}
+.eh .side-nav,.eh .side-extra{display:grid;align-content:start;gap:6px;position:fixed;inset-block:0;z-index:5;background:white;padding:22px 12px;overflow:auto}
+.eh .side-nav{left:0;width:var(--left);border-right:var(--rule)}
+.eh .side-extra{right:0;width:var(--right);border-left:var(--rule)}
+.eh :is(.side-nav,.side-extra) :is(a,button){display:flex;align-items:center;gap:10px;padding:11px;font:550 14px var(--body);border-radius:9px}
+.eh :is(.side-nav,.side-extra) svg{width:20px;flex:none}
+.eh :is(.side-nav,.side-extra) :is(a,button):hover,.eh .side-nav [aria-current]{background:#eaf0ff;color:#1e4fcc}
+.slim-left .side-nav span,.slim-right .side-extra span{display:none}
+}

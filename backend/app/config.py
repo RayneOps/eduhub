@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     environment: str = "development"          # development | test | staging | production
     cors_origins: str = "http://localhost:3000"
     public_site_url: str = "http://localhost:3000"
+    cron_secret: str = ""
+    review_all_opportunities: bool = True
 
     # Supabase (service role bypasses RLS — server-side only)
     supabase_url: str = ""

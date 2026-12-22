@@ -46,13 +46,15 @@ async def robots_allows(url: str, client: httpx.AsyncClient) -> bool:
     if not cached or cached[0] < time.time():
         parser: RobotFileParser | None = RobotFileParser()
         try:
-            resp = await client.get(f"{origin}/robots.txt", headers=_headers(), timeout=10, follow_redirects=True)
-            if resp.status_code >= 400:
-                parser = None  # no robots.txt → allowed
+            resp = await client.get(f"{origin}/robots.txt", headers=_headers(), timeout=10, follow_redirects=False)
+            if resp.status_code in (404, 410):
+                parser = None
+            elif resp.status_code != 200 or "<html" in resp.text.lower():
+                return False
             else:
                 parser.parse(resp.text.splitlines())
         except httpx.HTTPError:
-            parser = None
+            return False
         _robots_cache[origin] = (time.time() + _ROBOTS_TTL, parser)
         cached = _robots_cache[origin]
     parser = cached[1]

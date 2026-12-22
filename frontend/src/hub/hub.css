@@ -79,7 +79,7 @@
 .eh-chart div{flex:1;text-align:center;font-size:12px}
 .eh-chart b{display:block;background:var(--rayne-accent);border-radius:5px}
 .eh .eh-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;z-index:90;padding:14px 26px;border-radius:6px;max-width:90%}
-.eh-arcade{background:#fff;border-radius:6px;overflow:clip}
+.eh-arcade{background:transparent}
 .eh-arcade button{font:inherit}
 .eh-arcade progress{display:inline-block;width:revert}
 @media(max-width:850px){

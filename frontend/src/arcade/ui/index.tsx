@@ -17,7 +17,8 @@ import {
   type ResultV1,
   type Outcome,
 } from "../core";
-import { RayneImage,gamesArt } from "@/design-system/Media";
+import { GameCover } from "@/design-system/GameCover";
+import { TryGame } from "./TryGame";
 import { MemoryMatrix } from "../games/memory-matrix";
 import c from "./style.module.css";
 const modes = [
@@ -93,6 +94,7 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
     return () => document.removeEventListener("visibilitychange", hide);
   }, []);
   if (!book) return <p>Loading Arcade…</p>;
+  const dailyGames = [0,2].filter(j => !host.enabled || host.enabled.includes(ids[j]));
   const i = id ? ids.indexOf(id) : -1,
     g = registry[i],
     session = id ? book.games[id] : undefined,
@@ -228,7 +230,7 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
         </button>
         <b>{book.xp} XP</b>
       </header>
-      <small>EDUHUB · PROVISIONAL GAME XP</small>
+      {id && <small>Provisional game XP</small>}
       {book.recovered && (
         <p role="alert">
           An incompatible save was reset. Start a new challenge.
@@ -241,14 +243,14 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
       )}
       {!id ? (
         <>
-          <small>　/　 EDUHUB ARCADE</small>
+          <small className={c.kicker}>Thinking games</small>
           <h1>
-            The Arcade<span style={{ color: "#2447FF" }}>.</span>
+            The Arcade<span style={{ color: "var(--rayne-accent)" }}>.</span>
           </h1>
-          <p>Practise thinking through play. Your XP is provisional.</p>
-          <div className={c.daily}>
+          <p>Train your memory, test a hunch or run a region. Game XP is provisional.</p>
+          {dailyGames.length>0 && <div className={c.daily}>
             <strong>Daily challenge</strong>
-            {[0, 2].filter(j => !host.enabled || host.enabled.includes(ids[j])).map((j) => (
+            {dailyGames.map((j) => (
               <button
                 type="button"
                 key={j}
@@ -287,9 +289,9 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
             ))}
             <progress
               aria-label="Daily progress"
-              max={2}
+              max={dailyGames.length}
               value={
-                ids.filter((x) =>
+                dailyGames.map(j=>ids[j]).filter((x) =>
                   book.history.some(
                     (h) =>
                       h.id === x && h.day === host.day() && h.mode === "Daily",
@@ -297,7 +299,7 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
                 ).length
               }
             />
-          </div>
+          </div>}
           {recent.length > 0 && (
             <>
               <h2>Recently played</h2>
@@ -322,23 +324,23 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
               if (host.enabled && !host.enabled.includes(item.id)) return null;
               const s = book.games[item.id];
               return (
+                <div className={c.gameCard} key={item.id}>
                 <button
                   type="button"
                   aria-label={
                     item.name +
                     (s ? (s.result ? " Results" : " Continue") : " Play")
                   }
-                  key={item.id}
                   disabled={!views[j]}
                   onClick={() => {
                     pause(false);
                     select(item.id);
                   }}
                 >
-                  <RayneImage variant="game" src={gamesArt[j]}/>
+                  <GameCover game={item.id}/>
                   <article>
                     <small>
-                      0{j + 1}　 /　 {item.minutes} MIN
+                      {["Recall","Deduction","Psychology","Strategy","Policy"][j]} · {item.minutes} MIN
                     </small>
                     <h2>{item.name}</h2>
                     {item.goal}
@@ -350,15 +352,17 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
                         {s?.mode ?? "Standard"}
                       </small>
                     )}
-                    <hr />
+                    <span className={c.launch}>
                     {s
                       ? s.result
                         ? "Results · " + s.result.score
                         : "Continue · " + s.mode
                       : "Play"}
-                    　→
+                    　→</span>
                   </article>
                 </button>
+                <TryGame game={item.id} name={item.name}/>
+                </div>
               );
             })}
           </section>
@@ -423,7 +427,7 @@ export function Arcade({ host, initial }: { host: Host; initial?: GameId }) {
           {!session ? (
             <>
               <div style={{ maxWidth: 480, margin: "auto" }}>
-                <RayneImage variant="game" src={gamesArt[i]}/>
+                <GameCover game={ids[i]}/>
               </div>
               <p>{g.help}</p>
               {(i === 0 || i === 2) && (

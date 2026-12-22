@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 
 from app.ai.provider import AIError
 from app.api.routes import admin, agents, health, member, monitors, search, workspaces
+from app.api.routes import cloud_jobs
 from app.config import get_settings
 from app.db import NotConfiguredError
 from app.logging_utils import log_event, logger, redact
@@ -97,3 +98,4 @@ app.include_router(workspaces.router, prefix="/api", dependencies=deps)
 app.include_router(agents.router, prefix="/api", dependencies=deps)
 app.include_router(monitors.router, prefix="/api", dependencies=deps)
 app.include_router(search.router, prefix="/api", dependencies=deps)
+app.include_router(cloud_jobs.router, prefix="/api")

@@ -25,5 +25,5 @@ export default function Play({game}:{game:string}){
   };
  },[player]);
  const initial=host.enabled?.includes(game as GameId)?game as GameId:undefined;
- return <div className="eh-arcade"><span ref={status} role="status"/><Arcade key={player+game} host={host} initial={initial}/></div>
+ return <div className="eh-arcade">{!game&&<a href="/campus-kiosk/index.html" className="kiosk-launch"><img src="/campus-kiosk/shop.svg" alt="" width="200" height="100"/><div><small>Business simulation</small><h2>Campus Kiosk →</h2><p>Set prices, watch the queue and grow ₦6,000 in seven days. Results stay on this device.</p></div></a>}<span ref={status} role="status"/><Arcade key={player+game} host={host} initial={initial}/></div>
 }

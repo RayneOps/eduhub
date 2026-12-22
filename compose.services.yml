@@ -1,0 +1,27 @@
+name: eduhub
+x-service: &service
+  build: ./backend
+  restart: unless-stopped
+  env_file: ./backend/.env.production
+  init: true
+services:
+  api:
+    <<: *service
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ENVIRONMENT: production
+      API_RUN_SCHEDULER: "false"
+      AGENT_INLINE_EXECUTION: "false"
+  jobs:
+    <<: *service
+    command: ["python", "-m", "app.workers.jobs_worker"]
+    environment:
+      ENVIRONMENT: production
+      SCHEDULER_ENABLED: "true"
+      BROWSER_WORKER_ENABLED: "false"
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.workers.jobs_worker", "--check"]
+      interval: 120s
+      timeout: 30s
+      retries: 3

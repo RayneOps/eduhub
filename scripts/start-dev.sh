@@ -45,4 +45,5 @@ export NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54983
 export NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_isolated_preview
 export NEXT_PUBLIC_API_URL=http://127.0.0.1:54983 NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3100
 cd frontend
+node release/kiosk.mjs
 node node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3100

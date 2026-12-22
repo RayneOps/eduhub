@@ -223,6 +223,7 @@ async function handle(req:NextRequest){
  const connectionString=process.env.EDUHUB_DATABASE_URL;
  if(!connectionString||preview&&new URL(connectionString).host!=="127.0.0.1:54982")return NextResponse.json({error:"The learning database is not configured."},{status:503});
  let client;
+ let requestPool:Pool|undefined;
  let sourceProfile:{interests:string|null;goal:string;size:number;education:string}|null=null;
  let saved:string[]=[];
  let applications:Record<string,string>={};
@@ -255,7 +256,10 @@ async function handle(req:NextRequest){
     for(const g of data||[])granted.push(g.capability);
    }
   }
-  const pool=globalPool.eduPool??=new Pool({connectionString,max:5,connectionTimeoutMillis:5000});
+  // A Worker cannot share a socket opened in a different request.
+  const pool=preview
+   ? (globalPool.eduPool??=new Pool({connectionString,max:5,connectionTimeoutMillis:5000}))
+   : (requestPool=new Pool({connectionString,max:1,connectionTimeoutMillis:5000}));
   client=await pool.connect();await client.query("begin");
   const tenant=preview?"local-demo":"eduhub";
   await client.query("select pg_advisory_xact_lock(hashtext($1))",[tenant]);
@@ -266,7 +270,7 @@ async function handle(req:NextRequest){
    const rows=await client.query(`select id,title,type as kind,coalesce(themes[1],'') as topic,
      to_char(deadline,'YYYY-MM-DD') as deadline,official_url as url,
      array_to_string(eligibility,', ') as eligibility,funding,true as active
-     from public.opportunities where status='published' and (deadline is null or deadline>=now())
+     from public.opportunities where status='published' and not is_demo and (deadline is null or deadline>=now())
      order by deadline nulls last limit 100`);
    listings=rows.rows.map(row=>({...row,deadline:row.deadline||"",url:/^https?:\/\//i.test(row.url)?row.url:""}));
   }
@@ -315,7 +319,7 @@ async function handle(req:NextRequest){
   if(client)await client.query("rollback").catch(()=>{});
   if(!(error instanceof Input))console.error("EduHub request failed",error instanceof Error?error.name:"unknown");
   return NextResponse.json({error:error instanceof Input?error.message:"Could not save or load your workspace. Check the local database."},{status:error instanceof Input?400:503});
- }finally{client?.release()}
+ }finally{client?.release();await requestPool?.end()}
 }
 export const GET=handle;
 export const POST=handle;

@@ -1,8 +1,8 @@
 :root{
- --rayne-black:#000000;--rayne-ink:#0A0A0A;--rayne-white:#FFFFFF;--rayne-off-white:#FAFAFA;
- --rayne-surface:#F3F3F3;--rayne-border:#E5E5E5;--rayne-secondary:#666666;--rayne-accent:#2447FF;
- --display:"Manrope Variable",Arial,sans-serif;--body:"Inter Variable",system-ui,sans-serif;--meta:"IBM Plex Mono",monospace;
- --space:8px;--radius:6px;--rule:1px solid var(--rayne-border);--motion:200ms ease;--shadow:0 8px 24px #0001;--icon:20px;
+ --rayne-black:#0B1020;--rayne-ink:#0B1020;--rayne-white:#FFFFFF;--rayne-off-white:#F6F8FC;
+ --rayne-surface:#EAF0FF;--rayne-border:#DBE3F1;--rayne-secondary:#4A5670;--rayne-accent:#2563EB;
+ --display:"Space Grotesk Variable",Arial,sans-serif;--body:"Inter Variable",system-ui,sans-serif;--meta:"IBM Plex Mono",monospace;
+ --space:8px;--radius:12px;--rule:1px solid var(--rayne-border);--motion:200ms ease;--shadow:0 8px 24px #0001;--icon:20px;
 }
 .rayne-brand{display:inline-flex;align-items:center;gap:var(--space);font:800 25px/1 var(--display);letter-spacing:-.055em;color:var(--rayne-black)}
 .rayne-media{display:grid;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--rayne-surface);border-radius:var(--radius);position:relative}

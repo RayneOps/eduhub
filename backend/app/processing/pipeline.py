@@ -203,7 +203,7 @@ async def process_page(page: dict) -> str:
     status = verification.status
     if status == "verified":
         threshold = settings.auto_publish_confidence - (0.15 if (source or {}).get("trusted") else 0)
-        if not is_submission and record["ai_confidence"] >= threshold:
+        if not settings.review_all_opportunities and not is_submission and record["ai_confidence"] >= threshold:
             status = "published"
         else:
             status = "needs_review"

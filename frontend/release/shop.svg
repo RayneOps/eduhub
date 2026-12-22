@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7deff"/><stop offset="1" stop-color="#f7faff"/></linearGradient>
+<pattern id="tile" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 0H28V28" stroke="#fff" stroke-opacity=".55" fill="none"/></pattern>
+<g id="tree"><path d="M0 0v-90" stroke="#637da9" stroke-width="8"/><path d="M-4-32Q-68-42-33-87Q-25-153 14-125Q62-83 25-45Z" fill="#86adef"/><path d="M0 0v-95m0 48 20-24M0-62l-18-18" stroke="#446699" fill="none" stroke-width="4"/></g>
+<g id="b"><path d="M0 0v-22l4-5v-7h7v7l4 5V0" fill="#89c5ff"/><path d="M0-17h15v11H0" fill="white"/><path d="M3-33h9" stroke="#2563eb" stroke-width="4"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h560v280H0z"/><circle cx="454" cy="61" r="33" fill="#fff"/>
+<path fill="#aec9f3" d="M0 125h24V92h52v60h45v-27h40v70h210v-62h60v-30h67v47h21V89h41v145H0"/>
+<path fill="#dae7fb" d="M0 217h560v63H0z"/><path fill="url(#tile)" d="M0 217h560v63H0z"/>
+<use href="#tree" x="66" y="232"/><use href="#tree" x="495" y="230"/>
+<ellipse cx="277" cy="246" rx="209" ry="15" fill="#7596c9" opacity=".33"/>
+<path d="M131 58h282v188H131" fill="#132854"/><path d="M413 58l28 19v154l-28 15" fill="#09142d"/>
+<rect x="126" y="29" width="292" height="49" rx="8" fill="#0b1020"/>
+<text x="272" y="61" font-family="Arial,sans-serif" font-weight="bold" font-size="22" fill="white" text-anchor="middle" letter-spacing="4">CAMPUS KIOSK</text>
+<path d="M147 117h249v75H147" fill="#37568c"/>
+<g transform="translate(162 173)"><use href="#b"/><use href="#b" x="21"/><use href="#b" x="42"/><use href="#b" x="63"/></g>
+<g transform="translate(311 173)"><use href="#b"/><use href="#b" x="21"/><use href="#b" x="42"/><use href="#b" x="63"/></g>
+<path fill="#2563eb" d="M119 78h306l22 37q-14 26-31 7q-15 19-32 0q-16 19-32 0q-16 19-32 0q-16 19-32 0q-16 19-32 0q-16 19-32 0q-16 19-32 0q-16 19-32 0q-16 19-32 0q-19 19-31-7Z"/>
+<path fill="#fff" d="M146 78h28l-14 44q-16 19-32 0ZM202 78h28l-6 44q-16 19-32 0ZM258 78h28l2 44q-16 19-32 0ZM314 78h28l10 44q-16 19-32 0ZM370 78h28l18 44q-16 19-32 0Z"/>
+<path fill="#2563eb" d="M131 183h282v62H131z"/><path fill="#fafcff" d="M121 173h302v12H121z"/>
+<path d="M149 199h246v34H149z" stroke="#92c3ff" fill="none"/><path fill="#fff" d="M272 201q-21 28 0 29q21-1 0-29"/>
+</svg>

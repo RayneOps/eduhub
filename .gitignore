@@ -47,3 +47,8 @@ test-results/
 *.sqlite
 *.db
 /docs/audit/private/
+/frontend/dist/
+/frontend/public/campus-kiosk/
+/frontend/.open-next/
+/frontend/.wrangler/
+/frontend/.dev.vars*

@@ -35,4 +35,5 @@ $env:NEXT_PUBLIC_API_URL='http://127.0.0.1:54983'
 $env:NEXT_PUBLIC_SITE_URL='http://127.0.0.1:3100'
 $env:NEXT_TELEMETRY_DISABLED='1'
 Set-Location frontend
+node release/kiosk.mjs
 node node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3100

@@ -7,5 +7,6 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "eduhub" }],
   "triggers": { "crons": ["17 * * * *"] },
+  "keep_vars": true,
   "workers_dev": true
 }
